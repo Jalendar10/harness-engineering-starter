@@ -1,4 +1,4 @@
-name: Starter tests
+name: Instruction kit checks
 
 on:
   push:
@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  docs:
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest]
@@ -19,5 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - name: Test generator and bounded loop
+      - name: Validate documentation and ontology examples
+        run: python tools/check_docs.py
+      - name: Test minimal and full installation contracts
         run: python -m unittest discover -s tests -v

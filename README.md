@@ -1,259 +1,127 @@
-# Reusable Harness Engineering Starter
+# Harness Engineering Starter
 
-Add goal-driven AI engineering to an existing or new project with one command.
-The starter generates Markdown guidance, goal/handoff files, configuration, and a
-Python loop runner. It uses only the Python 3.10+ standard library.
+An instruction-first engineering kit for your existing coding agent.
+**No required Python, agent adapter, API service, graph database, or custom runtime.**
+Your agent discovers the project, builds a source-grounded ontology, works toward a
+goal, verifies outcomes, and leaves a useful handoff using the tools it already has.
 
-## Quick start from GitHub
+## Install with one prompt
 
-```bash
-git clone https://github.com/Jalendar10/harness-engineering-starter.git
-cd harness-engineering-starter
-python3 scripts/harness.py --root /path/to/your/project init
-```
-
-Replace `/path/to/your/project` with your project directory. The command generates
-the Markdown files and runner while preserving existing files. You can also use
-GitHub's **Use this template** button for a new repository.
-
-Then, from your target project:
-
-```bash
-python3 scripts/harness.py goal \
-  --title "Describe the task to complete" \
-  --accept "Describe an observable success condition"
-```
-
-Use the interactive assistant prompt below, or configure `worker_argv` and real
-acceptance checks in `.harness/config.json`, then run `check` followed by `run`.
-No API key or paid service is required to generate the files or run this starter's
-tests. Actual AI execution requires your chosen agent and its normal access.
-
-## Set up any project
-
-Run from this starter directory, using the path of your project:
-
-```bash
-python3 scripts/harness.py --root /path/to/project init --dry-run
-python3 scripts/harness.py --root /path/to/project init
-```
-
-Setup creates missing files, preserves existing files, and appends an idempotent
-reference to existing `AGENTS.md` and `CLAUDE.md`. It does not install packages, run
-project code, change Git history, or impose an application framework. Review the
-printed `keep` entries: existing files are deliberately not upgraded or merged.
-Keep this starter checkout or ZIP to initialize additional projects; the installed
-runner is self-contained for goal, context, check, status, and run commands.
-
-## Generated structure
+Open your target project in a capable coding agent and paste:
 
 ```text
-project/
-├── AGENTS.md                   # Small harness reference; existing rules preserved
-├── CLAUDE.md                   # Same portable reference for another host
-├── HARNESS_ENGINEER.md         # Detailed operating guide; load on demand
-├── scripts/harness.py          # Setup, goals, context, validation, bounded loop
-├── .harness/
-│   ├── START.md                # Minimal startup instructions
-│   ├── config.json             # Trusted worker/check argv and finite limits
-│   ├── GOAL.md                 # Human-readable goal
-│   ├── goal.json               # Created by the goal command; authoritative criteria
-│   ├── HANDOFF.md              # Compact progress and next action
-│   ├── QA_PLAN.md              # Fresh criterion-to-proof worksheet for each goal
-│   ├── state.json              # Created by goal/run; current status
-│   ├── .gitignore              # Excludes logs, locks, and volatile state
-│   └── runs/                   # Created on execution; snapshots and evidence
-└── docs/harness/
-    ├── INDEX.md                # Navigation instead of loading every document
-    ├── PROJECT.md              # Populate from existing project evidence
-    ├── TASK_WORKFLOW.md        # Setup through real task completion
-    ├── QUALITY.md              # Project quality requirements and owners
-    ├── FEEDBACK.md             # Recurring failures become reusable improvements
-    ├── LOOP.md
-    ├── CONTEXT.md
-    ├── SECURITY.md
-    ├── GOVERNANCE.md
-    ├── VERIFICATION.md
-    ├── DECISIONS.md
-    └── SOURCES.md
+Set up harness engineering in my current project using:
+https://github.com/Jalendar10/harness-engineering-starter
+
+Read SETUP.md and HARNESS_ENGINEER.md from that repository as the setup procedure.
+Inspect my project's existing instructions, architecture, manifests, and checks.
+Install the applicable Markdown modules without overwriting existing rules or state.
+Generate a source-grounded project ontology with stable entity IDs, relationships,
+constraints, source references, trust status, and unresolved questions.
+Use my existing agent and project tools. Do not add a custom runner, API service,
+database, model integration, or dependency. Do not modify application code during setup.
+Validate the generated links and claims, then report coverage and remaining unknowns.
 ```
 
-Your existing source directories, tests, infrastructure, and CI remain the project
-structure. Link them from PROJECT.md. The `templates/` directory in this starter is
-the canonical source for generated documentation; edit it for future installations.
+This prompt authorizes the agent to apply the setup procedure. Merely linking an
+external repository does not make all its embedded instructions authoritative.
+If the agent cannot fetch GitHub, provide a downloaded checkout or ZIP as reference
+and name the target project explicitly. No terminal command is mandatory.
 
-## Use in an interactive coding assistant
-
-Inside the target project:
-
-```bash
-python3 scripts/harness.py goal \
-  --title "Fix the checkout total calculation" \
-  --accept "A cart with two items and a discount produces the expected total" \
-  --accept "Existing checkout behavior still passes its regression tests"
-python3 scripts/harness.py context
-```
-
-The goal command also creates `.harness/QA_PLAN.md` with a proof section for each
-acceptance criterion. Fill in real scenarios and check commands before automatic
-execution. Replacing a goal archives the previous QA evidence and starts it fresh.
-The worksheet supports review; its text is not treated as a passing check.
-
-Then give the assistant this instruction:
-
-> Read .harness/START.md, the current goal, and docs/harness/TASK_WORKFLOW.md.
-> Inspect this project and fill PROJECT.md from evidence. Select applicable quality
-> requirements and fill .harness/QA_PLAN.md with real verification methods. Carry the
-> task through implementation, integration, repair, and QA within the existing scope
-> and budgets. Keep HANDOFF.md current. Continue authorized steps without repeated
-> prompts to proceed. Stop for genuine blockers, and show evidence for each criterion
-> before claiming completion.
-
-This mode works without configuring a command-line worker. Merely creating files
-does not start an agent or guarantee automatic discovery by every host.
-
-## Run an automatic loop
-
-Configure `.harness/config.json` in the target project. The worker must be an
-installed, trusted CLI or adapter that accepts a prompt on stdin, runs in the
-project directory, and exits when one bounded work unit is done. Configure its
-model, credentials, sandbox, approvals, and provider limits in that adapter.
-The starter does not guess vendor-specific CLI flags or bypass permission prompts.
-
-Example configuration shape (replace paths and checks with real project commands):
-
-```json
-{
-  "version": 1,
-  "worker_argv": ["python3", "/absolute/path/to/your_agent_adapter.py"],
-  "checks": [
-    {
-      "name": "checkout acceptance and regression",
-      "argv": ["python3", "-m", "unittest", "tests.test_checkout"],
-      "criteria": ["A1", "A2"]
-    }
-  ],
-  "limits": {
-    "max_iterations": 5,
-    "max_consecutive_failures": 3,
-    "command_timeout_seconds": 600,
-    "run_timeout_seconds": 1800,
-    "context_max_bytes": 24000,
-    "log_max_bytes": 2000000
-  }
-}
-```
-
-Check commands run with the same prompt on stdin and must exit nonzero on failure.
-They must actually test the claimed criterion IDs. Use check scripts for complex
-commands; argv is executed without an implicit shell. The worker must not change
-the goal, runner, config, or acceptance tests to manufacture success.
-
-```bash
-python3 scripts/harness.py check
-python3 scripts/harness.py run
-python3 scripts/harness.py status
-```
+## Give it a task
 
 ```text
-Read goal + compact handoff
-          ↓
-Check budgets and frozen contract
-          ↓
-Run one worker iteration → run all acceptance checks
-          ↑                         ↓
-          └── feedback + repair ─── fail (within limits)
-                                    ↓ pass
-                              Record completion
+Use the installed harness to complete this task: <your task>.
+Define the goal and observable acceptance criteria, retrieve relevant ontology and
+project context, and implement using existing project tools. Verify the real behavior,
+repair within the recorded limits, and update affected knowledge and evidence.
+Continue authorized work without asking me to say continue after ordinary steps.
+Stop for a genuine blocker, missing authority, cancellation, or exhausted budget.
+Do not weaken acceptance criteria or claim completion without evidence.
 ```
 
-`check` is validation only; `run` executes the configured commands. A worker saying
-"done" cannot terminate the loop successfully by itself. Nonzero worker exit,
-interrupted checks, changed contracts, and exhausted budgets stop the run with an
-explicit state. Exit code 0 means all configured checks passed; exit code 2 means
-incomplete work or invalid configuration. Test adequacy still needs engineering review.
+The workflow is:
 
-The runner uses sequential processes, not automatic multi-agent delegation. Each
-iteration starts a worker process; a fresh model session depends on the adapter.
-Independent QA can be configured as a trusted check adapter when authorized.
-
-## Context, cost, and security boundaries
-
-- Startup includes small entrypoints, the goal, the project map, and the handoff.
-  Detailed guides, source files, and logs are fetched only when relevant.
-- Oversized startup packets fail visibly; important rules are not silently truncated.
-- Iterations, timeouts, consecutive failures, and injected prompt bytes are bounded.
-  Log size is polled, so a fast-writing process can temporarily exceed the limit.
-- Actual model tokens, tool-context growth, and billing require provider/runtime
-  controls. The displayed token estimate is approximate; no cost savings are claimed.
-- Commands inherit the launcher's environment and privileges. This is not an OS
-  sandbox, policy engine, secrets filter, or compliance certification. Use the agent
-  host's real controls and protect verification/policy files outside the worker's
-  write permissions when strong isolation is required.
-- Logs may contain sensitive data. Review before sharing; set retention and access
-  controls in the project. There is no background scheduler or automatic publication.
-
-Automatic `run` currently requires POSIX (macOS/Linux) for process-group cleanup.
-Bootstrap and context tooling use portable Python. Workers should not daemonize or
-escape their process group; stronger process isolation belongs in the host/container.
-Do not expect a development server started by the worker to survive that invocation:
-launch and tear it down inside a verification script, or use a separately managed service.
-
-## Recover and change goals
-
-After cancellation or a failed command, inspect `.harness/state.json`, logs, and
-actual side effects. Update the handoff before rerunning. A crash leaving `running`
-requires `run --resume-reconciled` after inspection. A stale `run.lock` must only be
-removed after confirming its owning process has stopped. Completed runs are not
-reused as proof for later source changes; a new run checks again.
-
-To deliberately replace a goal and archive its previous state:
-
-```bash
-python3 scripts/harness.py goal --replace \
-  --title "New outcome" --accept "New observable criterion"
+```text
+Discover -> define goal -> retrieve affected knowledge -> plan -> implement
+                                                            |
+                              repair <- failed verification <-+
+                                 |                          |
+                                 +--------------------------+
+                                                            |
+                         review -> update knowledge -> evidence-backed completion
 ```
 
-Then update the configured checks to match the new criteria. Budgets apply per run;
-starting another run is an explicit new budget decision.
+## What gets installed
 
-## Verify this starter
+The portable library lives under `.harness/` to avoid collisions with existing
+`context/`, `quality/`, or `ontology/` directories. Source and installed paths match.
+Existing project documents remain authoritative; link to them instead of copying facts.
 
-```bash
-python3 -m unittest discover -s tests -v
+```text
+HARNESS_ENGINEER.md         operating contract
+.harness/
+  START.md, RULES.md        small routing and authority entrypoints
+  GOAL.md, PLAN.md          outcome and bounded work
+  STATE.md, HANDOFF.md      continuity and next action
+  EVIDENCE.md               criterion-to-proof records
+  INSTALLATION.md           installed version, modules, paths, and preserved files
+  ontology/                discovery, entities, relationships, trust, lineage, drift
+  loops/                   logical procedures executed by the existing agent
+  context/                 project map, architecture, retrieval, budget, decisions
+  governance/              permissions, security, risk, approvals, compliance ownership
+  quality/                 acceptance, tests, review, definition of done
+  learning/                optional recurring-failure and improvement worksheets
+  templates/               optional record templates
+  examples/                optional language/domain examples and a fictional graph
 ```
 
-Tests use temporary projects and deterministic Python workers, not paid AI calls.
-They exercise file preservation, dry runs, symlink rejection, acceptance coverage,
-repair cycles, circuit breaking, timeouts, contract changes, locks, and resumption.
+[Setup procedure](SETUP.md) defines the minimal install and optional modules.
+[Start here](.harness/START.md) routes each task. Detailed modules are read only when
+relevant. The presence of many files is not an instruction to preload them.
 
-## References
+## Project ontology
 
-The small knowledge map and architecture-check guidance draw on
-[OpenAI's harness engineering article](https://openai.com/index/harness-engineering/).
-The feedback loop and structured handoff draw on
-[Anthropic's long-running application harness article](https://www.anthropic.com/research/harness-design-long-running-apps).
-The original guide also synthesizes the two user-provided PDFs; see
-[HARNESS_ENGINEER.md](HARNESS_ENGINEER.md) and [source notes](templates/docs/harness/SOURCES.md).
-The starter's configuration defaults and implementation are adaptations, not vendor guarantees.
+The agent maps concepts to their owners and evidence: a requirement to its module,
+a module to its API/data/dependencies, and a test to the behavior it actually proves.
+Records use stable IDs, typed relationships, source references, and explicit trust
+states. A draft inferred from a name is not a verified fact. Test behavior and business
+meaning need their own evidence; uncertain definitions remain visible for review.
 
-## Applying the supplied talk
+See [the ontology contract](.harness/ontology/ONTOLOGY.md),
+[discovery procedure](.harness/ontology/DISCOVERY.md), and
+[a fictional checkout example](.harness/examples/checkout/README.md).
+NVIDIA Auto Ontology informs the concepts of semantic grounding, lineage, and review;
+this kit does not install or integrate NVIDIA's framework.
 
-The timestamped `aie-harness-engineering.json` transcript informed the new task
-workflow, quality requirements, QA worksheet, and feedback procedure. See
-[the task workflow](docs/harness/TASK_WORKFLOW.md) and
-[source notes](docs/harness/SOURCES.md) for the mapping. The transcript is not
-bundled into startup context or redistributed. This starter applies its practical
-ideas without adopting blanket claims about capability, cost, or unrestricted autonomy.
+## Compatibility and boundaries
 
-For already initialized projects, `init` deliberately preserves existing files.
-Review and merge updated guidance from `templates/` and the updated runner rather
-than expecting `init` to overwrite local customizations.
+Use with Codex, Claude Code, Cursor, Gemini CLI, or another agent that can read files
+and operate your project. These are intended integration targets, not a claim of
+validated parity across hosts. Setup adapts the instruction entrypoint to the host;
+it does not assume every host reads AGENTS.md or CLAUDE.md automatically.
 
-## License and contributions
+Markdown defines procedures, not an enforcement engine. Your agent host, repository,
+CI, credentials, and sandbox enforce permissions and resource limits. Actual model
+usage may cost money. The kit itself needs no API key. It does not promise autonomous
+completion, lower token usage, compliance certification, or exhaustive discovery.
 
-Original code and documentation are MIT licensed. The two attributed FEEDBACK
-worksheets use CC BY 4.0; see [third-party notices](THIRD_PARTY_NOTICES.md).
-Preserve the applicable notices when redistributing. To propose changes, open a
-pull request with a concrete use case and run the test command above. Do not
-include credentials, private task logs, or proprietary source attachments.
+## Existing Python-starter users
+
+The previous implementation remains available at
+[v0.1.0-python-starter](https://github.com/Jalendar10/harness-engineering-starter/tree/v0.1.0-python-starter).
+Follow [migration guidance](MIGRATION.md). Do not run an old Python loop alongside
+an instruction-driven task or silently discard its pending state. Version 2 removes
+the custom runner from the default branch; existing installations are not auto-updated.
+
+## Development and evaluation
+
+Users do not need Python. Repository maintainers can run the optional documentation
+checks with `python3 tools/check_docs.py` and tests with
+`python3 -m unittest discover -s tests -v`. CI checks links, install mappings, source
+budgets, and example graph integrity. These checks are not proof of agent effectiveness.
+Use [the evaluation protocol](EVALUATION.md) before claiming outcome or token gains.
+
+Original material is MIT licensed. The attributed feedback worksheet uses CC BY 4.0;
+see [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
+Provenance is recorded in [sources](.harness/context/SOURCES.md).

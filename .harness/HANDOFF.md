@@ -1,16 +1,18 @@
 # Handoff
 
-## Current work
-No work started.
+Goal ID: unassigned. No active work.
 
-## Verified evidence
-None yet. Record command, result, artifact, and relevant revision.
+## Verified progress
+None. Link evidence; do not repeat full logs.
 
 ## Decisions and assumptions
-None yet.
+None recorded.
 
 ## Pending operations and blockers
-None known. Reconcile interrupted writes before retrying.
+None recorded. Confirm live state before trusting a historical handoff.
 
 ## Next action
-Inspect the project and configure a concrete goal and acceptance checks.
+Discover the target project or define the user's task.
+
+Keep this compact; link to [STATE](STATE.md), [EVIDENCE](EVIDENCE.md), and the
+relevant entity/source. Preserve constraints when summarizing.

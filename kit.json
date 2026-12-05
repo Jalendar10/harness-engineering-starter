@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "mode": "instruction-first",
+  "runtime_required": false,
+  "install_root": ".harness",
+  "root_files": [
+    "HARNESS_ENGINEER.md"
+  ],
+  "optional_directories": [
+    ".harness/learning",
+    ".harness/templates",
+    ".harness/examples"
+  ],
+  "optional_files": [
+    ".harness/loops/LEARNING_LOOP.md",
+    ".harness/loops/MAINTENANCE_LOOP.md"
+  ],
+  "notice_copies": {
+    "LICENSE": ".harness/kit-license.txt",
+    "THIRD_PARTY_NOTICES.md": ".harness/kit-notices.md"
+  }
+}
