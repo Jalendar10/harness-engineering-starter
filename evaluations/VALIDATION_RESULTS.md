@@ -38,8 +38,10 @@ No repository behavior was changed to hide that validation-tool issue.
 - Static graph validation does not prove business meaning or behavior.
 - Markdown does not enforce permissions, security, or runtime budgets.
 
-The reusable scenarios remain marked not run. CI checks local links only; it is not
-an agent evaluation. Historical Python test counts do not describe this revision.
+The reusable scenarios remain marked not run. CI checks local links and anchors only; it is not
+an agent evaluation. Its first run stopped before checking documents because the
+configured --include-hidden option was unsupported. The configuration was corrected
+to the documented --hidden option and the checked tool version was pinned. Historical Python test counts do not describe this revision.
 
 ## Changes and retained material
 

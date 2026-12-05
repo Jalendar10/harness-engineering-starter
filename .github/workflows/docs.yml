@@ -15,6 +15,7 @@ jobs:
       - name: Check local documentation links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --offline --no-progress --include-hidden './*.md' './.harness/**/*.md' './evaluations/**/*.md'
+          args: --offline --no-progress --hidden --include-fragments=anchor-only './*.md' './.harness/**/*.md' './evaluations/**/*.md'
+          lycheeVersion: v0.24.2
           fail: true
           failIfEmpty: true
