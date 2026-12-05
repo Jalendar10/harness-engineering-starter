@@ -1,7 +1,8 @@
 # Harness Engineer
 
 A portable operating contract interpreted by the user's existing coding agent.
-No custom execution engine, Python runtime, agent adapter, or graph store is required.
+This kit contains no custom execution engine or executable code. Use the existing
+agent and the target project's tools; no agent adapter or graph store is required.
 
 ## Authority and scope
 
@@ -27,7 +28,7 @@ or an ambiguity that changes the task. Preserve unrelated user changes.
    the revision or artifact actually checked. Complete only when mandatory criteria
    are proven; otherwise name the blocker or remaining work.
 
-Use [MASTER_LOOP](.harness/loops/MASTER_LOOP.md) to coordinate logical phases.
+Use [the master workflow](.harness/loops/WORKFLOWS.md#master) to coordinate logical phases.
 Loops are procedures for one existing agent; they are not extra processes or permission
 to spawn agents. Delegation requires authorization and an integration/cleanup owner.
 
@@ -36,7 +37,7 @@ to spawn agents. Delegation requires authorization and an integration/cleanup ow
 Keep permanent entrypoints small. Read task records first, then relevant entities,
 then specialized guidance, then raw evidence. Record concise progress and next actions
 in HANDOFF. Use STATE for status and budget consumption, GOAL for acceptance, PLAN
-for work units, and EVIDENCE for results. Do not create competing authoritative copies.
+for work units, QA_PLAN for planned proof, and EVIDENCE for actual results. Do not create competing authoritative copies.
 Personal memory requires its own authorization; project records are not global memory.
 
 ## Enforcement and honest reporting

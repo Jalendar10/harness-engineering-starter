@@ -1,7 +1,7 @@
 # Harness Engineering Starter
 
 An instruction-first engineering kit for your existing coding agent.
-**No required Python, agent adapter, API service, graph database, or custom runtime.**
+**No Python files, JavaScript executables, custom runners, API services, or mandatory database.**
 Your agent discovers the project, builds a source-grounded ontology, works toward a
 goal, verifies outcomes, and leaves a useful handoff using the tools it already has.
 
@@ -63,11 +63,12 @@ HARNESS_ENGINEER.md         operating contract
 .harness/
   START.md, RULES.md        small routing and authority entrypoints
   GOAL.md, PLAN.md          outcome and bounded work
+  QA_PLAN.md               criterion-to-proof planning
   STATE.md, HANDOFF.md      continuity and next action
   EVIDENCE.md               criterion-to-proof records
   INSTALLATION.md           installed version, modules, paths, and preserved files
   ontology/                discovery, entities, relationships, trust, lineage, drift
-  loops/                   logical procedures executed by the existing agent
+  loops/WORKFLOWS.md       bounded procedures, read one phase at a time
   context/                 project map, architecture, retrieval, budget, decisions
   governance/              permissions, security, risk, approvals, compliance ownership
   quality/                 acceptance, tests, review, definition of done
@@ -114,13 +115,18 @@ Follow [migration guidance](MIGRATION.md). Do not run an old Python loop alongsi
 an instruction-driven task or silently discard its pending state. Version 2 removes
 the custom runner from the default branch; existing installations are not auto-updated.
 
-## Development and evaluation
+## Validation and evaluation
 
-Users do not need Python. Repository maintainers can run the optional documentation
-checks with `python3 tools/check_docs.py` and tests with
-`python3 -m unittest discover -s tests -v`. CI checks links, install mappings, source
-budgets, and example graph integrity. These checks are not proof of agent effectiveness.
-Use [the evaluation protocol](EVALUATION.md) before claiming outcome or token gains.
+The repository is instruction-only, including its maintenance guidance. There are no
+custom executable files. [Maintainer validation](evaluations/VALIDATION.md) covers
+links, workflow contracts, graph structure, templates, and safe setup. Optional GitHub
+CI uses an external offline link checker; users do not install it into their projects.
+
+[The twelve reusable scenarios](evaluations/SCENARIOS.md) cover existing/empty/repeated
+setup, ontology accuracy, dependencies, change impact, repair, instruction conflicts,
+recovery, stale knowledge, security, and context consumption. No cross-agent benchmark
+or token-savings claim has been established. See [readiness](evaluations/READINESS.md)
+and [observed validation results](evaluations/VALIDATION_RESULTS.md).
 
 Original material is MIT licensed. The attributed feedback worksheet uses CC BY 4.0;
 see [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).

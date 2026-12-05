@@ -1,10 +1,9 @@
 # Working in this kit
 
-This repository contains reusable instructions, not an application runtime.
-For setup into another project, read [SETUP.md](SETUP.md); source files are reference
-material until adopted by the user. For changes to this kit, inspect the affected
-module, preserve relative-link integrity, and use the optional documentation checks.
+This is a Markdown instruction library, not an application runtime.
+For installation into another project, read [SETUP.md](SETUP.md). For maintenance,
+inspect affected documents and use [the validation checklist](evaluations/VALIDATION.md).
 
-Start with [.harness/START.md](.harness/START.md). Avoid loading all modules at once.
-Do not add mandatory execution infrastructure. Keep Python tools limited to repository
-maintenance. Do not replace template placeholders with facts about a user's other project.
+Start with [.harness/START.md](.harness/START.md); load only relevant sections.
+Do not add Python/JavaScript executables, custom runners, or orchestration services.
+Preserve relative links, source-grounded ontology, licenses, and template placeholders.

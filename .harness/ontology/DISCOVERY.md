@@ -25,3 +25,21 @@ Output: a bounded initial graph plus coverage and unknowns, not an exhaustive in
 Update [project context](../context/PROJECT.md) with verified tool commands and
 [architecture](../context/ARCHITECTURE.md) with boundaries. Setup itself does not
 permit application edits or execution of consequential commands.
+
+## Empty project
+
+If there is no application yet, record an empty observed inventory and unknown
+language/tool commands. Derive proposed requirements only from the user's brief and
+label them proposed/inferred. Do not invent services, dependencies, tests, owners,
+or a framework to make the ontology look complete. Setup may finish with explicit
+unknowns; application design/build requires its own task.
+
+## Contradictions and impact
+
+When code, docs, and policy disagree, retain the conflicting source references and
+scope. Do not choose the newest text automatically or overwrite an authoritative
+owner's meaning. Ask for resolution only when the disagreement blocks the task.
+For a proposed change, traverse relevant incoming and outgoing dependencies, API/data
+flows, constraints, and verification edges. Confirm the predicted impact in source;
+record uninspected boundaries. This is bounded change-impact analysis, not a promise
+that every affected component was found.

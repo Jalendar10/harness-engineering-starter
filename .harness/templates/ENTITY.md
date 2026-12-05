@@ -4,7 +4,7 @@
 - Type: <type from ontology schema>
 - Name and purpose: <meaning in this project>
 - Canonical source / symbol: <locator>
-- Trust: unknown | inferred | observed | reviewed | stale
+- Trust: unknown | inferred | observed | verified | reviewed | stale
 - Supporting evidence: <reference; not a confidence assertion>
 - Last checked revision/date: <value>
 - Owner / reviewer and scope: <known owner or unknown>

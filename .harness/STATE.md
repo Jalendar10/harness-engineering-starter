@@ -13,4 +13,4 @@
 
 States: idle, active, verifying, repairing, blocked, budget_exhausted, cancelled,
 completed. This is an agent-maintained record, not a runtime state machine.
-See [master loop](loops/MASTER_LOOP.md) and [recovery](loops/RECOVERY_LOOP.md).
+See [master loop](loops/WORKFLOWS.md#master) and [recovery](loops/WORKFLOWS.md#recovery-and-handoff).

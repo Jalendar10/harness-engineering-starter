@@ -23,3 +23,23 @@ replace a runtime or provide an automatic conversion of live work.
 
 The default branch removes the starter's Python execution engine. That does not
 automatically remove Python from a target project or invalidate its native tooling.
+
+## From instruction-first v2.0 to compact v2.1
+
+The instruction-first model is unchanged; related modules now share one canonical
+file with separately retrievable sections. Do not blindly install both old and new
+copies as competing policy owners.
+
+| Previous module group | Current owner |
+| --- | --- |
+| Separate loop files | .harness/loops/WORKFLOWS.md |
+| Context budget, retrieval, memory | .harness/context/CONTEXT.md |
+| Governance policy, permissions, approvals, risk, compliance | .harness/governance/GOVERNANCE.md |
+| Acceptance, testing, review, architecture rules, completion | .harness/quality/QUALITY.md |
+| Failure, lesson, and improvement worksheets | .harness/learning/FEEDBACK.md |
+| Planned proof previously mixed into task records | .harness/QA_PLAN.md; actual results stay in EVIDENCE.md |
+
+Inspect local customizations before merging them into the new owner. Update links
+and archive superseded documents only after their content and references are preserved.
+Do not reset the active goal, used budget, or proof history. The source repository's
+Python documentation tools/tests were removed; no replacement executable is installed.

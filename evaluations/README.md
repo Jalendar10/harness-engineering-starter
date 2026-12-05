@@ -29,7 +29,10 @@ as successes. Separate environment failures from task failures without hiding ei
 
 ## Current evidence
 
-No comparative AI-agent evaluation has been performed for this kit. Repository checks
-validate documents, links, installation structure, and example graph rules only.
+No comparative AI-agent evaluation has been performed for this kit. Static checks and controlled fixture applications validate documentation structure
+and mapping only; they are not application or independent-agent benchmarks.
 The compatibility examples are procedures, not confirmed cross-agent benchmarks.
 Publish no completion-rate or token-savings claim without the actual experiment data.
+
+Use [the twelve scenarios](SCENARIOS.md), [run record](RUN_RECORD.md),
+[maintainer checklist](VALIDATION.md), and [readiness table](READINESS.md).

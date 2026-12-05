@@ -7,4 +7,4 @@ No target discovered. Existing host/project policy still applies.
 
 Locate constraints in native types, API contracts, migrations, tests, CI, or policy.
 Do not invent enforcement merely because a rule is written here. Consult
-[architecture rules](../quality/ARCHITECTURE_RULES.md) and [permissions](../governance/PERMISSIONS.md).
+[architecture rules](../quality/QUALITY.md#architecture-rules) and [permissions](../governance/GOVERNANCE.md#permissions).

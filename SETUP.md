@@ -22,17 +22,16 @@ Default core:
 
 - HARNESS_ENGINEER.md and all root-level `.harness/*.md` files.
 - `.harness/ontology/`, `.harness/context/`, `.harness/governance/`, `.harness/quality/`.
-- Core loops: MASTER_LOOP.md, DISCOVERY_LOOP.md, ONTOLOGY_LOOP.md, PLANNING_LOOP.md,
-  IMPLEMENTATION_LOOP.md, VERIFICATION_LOOP.md, REPAIR_LOOP.md, REVIEW_LOOP.md,
-  SECURITY_LOOP.md, CONTEXT_LOOP.md, RECOVERY_LOOP.md.
+- `.harness/loops/WORKFLOWS.md`: shared contract and individually retrievable phase sections.
 
 Optional on demand: `.harness/learning/`, `.harness/templates/`, `.harness/examples/`,
-LEARNING_LOOP.md, MAINTENANCE_LOOP.md, and the evaluation protocol. Large libraries
+and the source repository's evaluation protocol/scenarios. Feedback and maintenance
+procedures are sections of the workflow library; their record worksheets are optional. Large libraries
 are stored on disk, not loaded wholesale into the model's context.
 
 Use the same relative locations in the target. Copy LICENSE and THIRD_PARTY_NOTICES.md
 to `.harness/kit-license.txt` and `.harness/kit-notices.md`; retain inline attribution.
-Do not replace the target's root license. Do not copy repository CI, tools/, tests/,
+Do not replace the target's root license. Do not copy repository CI, evaluations/,
 .git/, caches, source attachments, the old runner, or this kit's own AGENTS.md verbatim.
 
 ## 3. Merge without destroying local ownership
@@ -57,21 +56,27 @@ facts from the target, not fictional examples or details from the source kit. Fi
 [PROJECT.md](.harness/context/PROJECT.md) and [ARCHITECTURE.md](.harness/context/ARCHITECTURE.md)
 with verified entrypoints, commands, boundaries, and source references.
 
-Build a small initial graph covering one representative user/system journey: its
+For an existing app, build a small initial graph covering one representative user/system journey: its
 requirement, implementation, API or data interface, and verification. Keep source
 observations separate from business interpretation. Unknown ownership and inferred
 relationships are valid outputs if clearly marked. Do not run expensive or mutating
-commands merely to improve coverage. Record whether checks were inspected or executed.
+commands merely to improve coverage. Record whether checks were inspected or executed. For an empty project, keep observed
+entities and native commands empty/unknown; record only user-supplied intended concepts
+as proposed/inferred. Do not choose a framework or build an app during initialization.
 
 ## 5. Connect the host
 
 Inspect which project instruction entrypoint the current host actually uses. Append
-one short managed reference there, preserving existing instructions:
+one short managed reference there, preserving existing instructions. If the marker
+already exists, review its existing block and leave it unchanged unless an update is
+needed; never append a duplicate or overwrite instructions outside that block:
 
 ```text
+<!-- harness-engineering-starter:start -->
 For engineering tasks, start with .harness/START.md.
 Read HARNESS_ENGINEER.md once when adopting the workflow.
 Load only the relevant ontology and workflow modules; follow existing project rules.
+<!-- harness-engineering-starter:end -->
 ```
 
 Use AGENTS.md or CLAUDE.md only if appropriate. For a different host, use its supported
@@ -87,7 +92,7 @@ Demonstrate a lookup: given one requirement, locate the affected component and i
 verification evidence without reading the whole library. This tests routing, not runtime behavior.
 
 Leave GOAL.md inactive unless a real task was supplied. If one was supplied, define
-its criteria and initialize PLAN/STATE without declaring it complete. Report installed
+its criteria and initialize PLAN/QA_PLAN/STATE without declaring it complete. Report installed
 files, discovered structure, graph coverage, verification performed, remaining unknowns,
 and the next action. Setup is complete only when these documentation checks pass;
 application-task completion is a separate claim.

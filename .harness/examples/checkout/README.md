@@ -9,6 +9,5 @@ Example impact lookup: requirement -> implementing operation -> exposed API, and
 requirement -> verifying test. The graph points to what should be inspected; it does
 not prove a payment check exists or the test passes.
 
-See [entities](ENTITIES.md) and [relationships](RELATIONSHIPS.md). Optional repository
-checks validate their identifiers, predicates, and types only. A real target needs
+See [entities](ENTITIES.md) and [relationships](RELATIONSHIPS.md). Structural inspection can validate their identifiers, predicates, and types only. A real target needs
 source locators, current evidence, and business-owner review where appropriate.

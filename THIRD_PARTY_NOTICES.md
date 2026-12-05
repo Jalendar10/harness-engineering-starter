@@ -1,6 +1,6 @@
 # Attribution and licensing
 
-Original kit documents, configuration, and repository-maintenance tools/tests are
+Original kit documents and declarative configuration are
 MIT licensed under LICENSE. The optional `.harness/learning/FEEDBACK.md` worksheet
 is an adaptation under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 

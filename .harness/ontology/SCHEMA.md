@@ -39,9 +39,16 @@ tenant, role, environment, and conditions; do not flatten conditional access to 
 
 ## Trust and validation
 
-Use `observed` for directly inspected source facts, `inferred` for hypotheses,
-`reviewed` for an identified owner's reviewed meaning, `stale` after relevant change,
+Use `observed` for directly inspected source facts, `verified` for a specific claim
+checked against current evidence at its required boundary, and `inferred` for hypotheses.
+Use `reviewed` for an identified owner's reviewed meaning, `stale` after relevant change,
 and `unknown` where evidence is absent. Record reviewer and scope for reviewed facts.
 These are evidence states, not numerical probabilities. Passing a syntax check or an
 agent's confidence does not certify business meaning or prove runtime behavior.
 Conflicting sources remain explicit until resolved by their legitimate owner.
+
+A `verified` record must identify the check, observed result, artifact/revision, and
+scope. It is not blanket certification. `stale` means outdated knowledge whose support
+may no longer hold. Do not promote observed or inferred business meaning to reviewed
+without the identified owner. Confidence is qualitative evidence status; numerical
+probabilities require a defined measurement and must not be invented.

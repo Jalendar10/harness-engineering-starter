@@ -14,3 +14,7 @@ ownership, or policy; or evidence that a retrieved fact is stale.
    as an authority above the source.
 
 Recurring drift may justify a project-native check; do not add a graph service by default.
+
+Contradiction handling: record both claims, their scopes, sources, and current trust
+states. Do not erase one as a cleanup operation. Resolve through the canonical source
+or legitimate owner, then mark the superseded claim and update dependent records.

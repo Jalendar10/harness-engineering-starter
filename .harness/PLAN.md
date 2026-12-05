@@ -6,4 +6,4 @@ Goal ID: unassigned. No work scheduled.
 | --- | --- | --- | --- | --- | --- |
 
 Use a short checklist for small work. Dependencies describe real prerequisites;
-they do not require separate agents. See [planning](loops/PLANNING_LOOP.md).
+they do not require separate agents. See [planning](loops/WORKFLOWS.md#planning).

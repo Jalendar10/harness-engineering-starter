@@ -7,8 +7,8 @@ Start with goal/state and retrieve only what the next decision needs.
 | Commands, entrypoints, project scope | [Project](PROJECT.md) |
 | Module boundaries and ownership | [Architecture](ARCHITECTURE.md) |
 | Concepts and change impact | [Ontology](../ontology/ONTOLOGY.md) |
-| Select facts, resolve uncertainty | [Retrieval](RETRIEVAL.md) |
-| Context pressure and continuity | [Budget](CONTEXT_BUDGET.md) and [memory](MEMORY.md) |
+| Select facts, resolve uncertainty | [Retrieval](CONTEXT.md#retrieval) |
+| Context pressure and continuity | [Budget](CONTEXT.md#budget) and [memory](CONTEXT.md#durable-knowledge) |
 | Why a consequential choice was made | [Decisions](DECISIONS.md) |
 | Provenance of this kit | [Sources](SOURCES.md) |
 
